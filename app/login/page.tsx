@@ -89,7 +89,7 @@ export default function LoginPage() {
   if (checking) {
     return (
       <div
-        className="flex min-h-screen flex-col items-center justify-center gap-4 bg-gradient-to-br from-[#EFF4FF] via-[#F8FAFF] to-[#EFF6FF]"
+        className="flex min-h-screen flex-col items-center justify-center gap-4 bg-gradient-to-br from-pale via-surface to-pale"
         role="status"
       >
         <div
@@ -102,7 +102,7 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="relative flex min-h-screen items-center justify-center overflow-hidden bg-gradient-to-br from-[#EFF4FF] via-[#F8FAFF] to-[#EFF6FF] px-4 py-12">
+    <div className="relative flex min-h-screen items-center justify-center overflow-hidden bg-gradient-to-br from-pale via-surface to-pale px-4 py-12">
       <div className="absolute right-0 top-0 h-[600px] w-[600px] rounded-full bg-gradient-to-br from-primary/10 to-transparent blur-3xl" />
       <div className="absolute bottom-0 left-0 h-[400px] w-[400px] rounded-full bg-gradient-to-tr from-secondary/10 to-transparent blur-3xl" />
 
@@ -121,15 +121,15 @@ export default function LoginPage() {
               <circle cx="24" cy="20" r="2" fill="#38BDF8" />
             </svg>
             <span className="text-2xl font-bold tracking-tight text-navy">Ecomora</span>
-            <span className="rounded-full bg-navy px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white">
+            <span className="rounded-full bg-navy px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white dark:bg-primary">
               Admin
             </span>
           </span>
         </div>
 
-        <div className="rounded-3xl border border-line bg-surface p-8 shadow-card-elevated sm:p-10">
+        <div className="rounded-3xl border border-line bg-card p-8 shadow-card-elevated sm:p-10">
           <div className="mb-6 flex justify-center">
-            <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-navy to-[#334155] shadow-lg shadow-navy/25">
+            <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-navy to-[#334155] shadow-lg shadow-navy/25 dark:from-slate-600 dark:to-slate-700">
               <svg className="h-7 w-7 text-white" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor">
                 <path
                   strokeLinecap="round"
@@ -249,3 +249,4 @@ export default function LoginPage() {
     </div>
   );
 }
+

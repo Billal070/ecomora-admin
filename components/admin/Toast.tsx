@@ -66,7 +66,7 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
           <div
             key={toast.id}
             role="status"
-            className="pointer-events-auto flex w-full max-w-sm items-center gap-3 overflow-hidden rounded-2xl border border-line bg-surface py-3 pl-3 pr-4 shadow-panel animate-fade-up"
+            className="pointer-events-auto flex w-full max-w-sm items-center gap-3 overflow-hidden rounded-2xl border border-line bg-card py-3 pl-3 pr-4 shadow-panel animate-fade-up"
           >
             <span className={`h-9 w-1.5 shrink-0 rounded-full ${kindStyles[toast.kind].bar}`} />
             {kindStyles[toast.kind].icon}

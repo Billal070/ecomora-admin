@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useCallback, useEffect, useState } from "react";
 import { useToast } from "@/components/admin/Toast";
@@ -91,7 +91,7 @@ export default function AdminRosterPage() {
 
       <form
         onSubmit={add}
-        className="mb-5 flex flex-col gap-2 rounded-[1.5rem] border border-white bg-white/90 p-4 shadow-card sm:flex-row sm:items-end"
+        className="mb-5 flex flex-col gap-2 rounded-[1.5rem] border border-line/60 bg-card/90 p-4 shadow-card sm:flex-row sm:items-end"
       >
         <div className="flex-1">
           <label htmlFor="admin-email" className="form-label">
@@ -118,7 +118,7 @@ export default function AdminRosterPage() {
       {rows === null ? (
         <div className="space-y-2" aria-hidden="true">
           {[0, 1].map((i) => (
-            <div key={i} className="h-16 rounded-2xl bg-white/70 shadow-card animate-pulse-soft" />
+            <div key={i} className="h-16 rounded-2xl bg-card/70 shadow-card animate-pulse-soft" />
           ))}
         </div>
       ) : (
@@ -128,7 +128,7 @@ export default function AdminRosterPage() {
             return (
               <li
                 key={row.user_id}
-                className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-white bg-white/90 px-4 py-3.5 shadow-card"
+                className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-line/60 bg-card/90 px-4 py-3.5 shadow-card"
               >
                 <div className="min-w-0">
                   <p className="truncate text-sm font-bold text-navy">
@@ -174,3 +174,4 @@ export default function AdminRosterPage() {
     </div>
   );
 }
+

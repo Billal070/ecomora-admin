@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useCallback, useEffect, useState } from "react";
 import { useToast } from "@/components/admin/Toast";
@@ -136,14 +136,14 @@ export default function AdminUsersPage() {
       {users === null ? (
         <div className="space-y-2" aria-hidden="true">
           {[0, 1, 2, 3].map((i) => (
-            <div key={i} className="h-16 rounded-2xl bg-white/70 shadow-card animate-pulse-soft" />
+            <div key={i} className="h-16 rounded-2xl bg-card/70 shadow-card animate-pulse-soft" />
           ))}
         </div>
       ) : visible.length === 0 ? (
         <AdminEmpty title="No matching users" desc="Try a different search term." />
       ) : (
         <>
-          <div className="hidden overflow-hidden rounded-[1.5rem] border border-white bg-white/90 shadow-card-elevated backdrop-blur-sm md:block">
+          <div className="hidden overflow-hidden rounded-[1.5rem] border border-line/60 bg-card/90 shadow-card-elevated backdrop-blur-sm md:block">
             <table className="w-full text-left text-sm">
               <thead className="border-b border-line/70 bg-pale/60 text-[11px] uppercase tracking-wider text-slate">
                 <tr>
@@ -191,7 +191,7 @@ export default function AdminUsersPage() {
 
           <ul className="space-y-2.5 md:hidden">
             {visible.map((user) => (
-              <li key={user.id} className="rounded-2xl border border-white bg-white/90 p-4 shadow-card">
+              <li key={user.id} className="rounded-2xl border border-line/60 bg-card/90 p-4 shadow-card">
                 <div className="flex items-start justify-between gap-3">
                   <div className="min-w-0">
                     <p className="truncate font-bold text-navy">{user.display_name ?? "Unnamed"}</p>
@@ -219,7 +219,7 @@ export default function AdminUsersPage() {
 
       {selected ? (
         <div
-          className="fixed inset-0 z-[75] flex items-end justify-center bg-navy/45 p-3 backdrop-blur-sm sm:items-center"
+          className="fixed inset-0 z-[75] flex items-end justify-center bg-slate-950/60 p-3 backdrop-blur-sm sm:items-center"
           onClick={() => setSelected(null)}
         >
           <div
@@ -227,9 +227,9 @@ export default function AdminUsersPage() {
             aria-modal="true"
             aria-labelledby="user-sheet-title"
             onClick={(event) => event.stopPropagation()}
-            className="max-h-[92vh] w-full max-w-2xl overflow-y-auto rounded-[1.75rem] border border-white bg-white shadow-panel"
+            className="max-h-[92vh] w-full max-w-2xl overflow-y-auto rounded-[1.75rem] border border-line/60 bg-card shadow-panel"
           >
-            <div className="sticky top-0 z-10 flex items-start justify-between gap-3 border-b border-line/70 bg-white/95 px-5 py-4 backdrop-blur">
+            <div className="sticky top-0 z-10 flex items-start justify-between gap-3 border-b border-line/70 bg-card/95 px-5 py-4 backdrop-blur">
               <div className="min-w-0">
                 <h2 id="user-sheet-title" className="text-base font-extrabold text-navy">
                   {selected.display_name ?? "Unnamed"}
@@ -393,3 +393,4 @@ export default function AdminUsersPage() {
     </div>
   );
 }
+

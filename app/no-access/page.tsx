@@ -23,8 +23,8 @@ export default function NoAccessPage() {
   }
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-gradient-to-br from-[#EFF4FF] via-[#F8FAFF] to-[#EFF6FF] px-4 py-12">
-      <div className="w-full max-w-md rounded-3xl border border-line bg-surface p-8 text-center shadow-card-elevated">
+    <div className="flex min-h-screen items-center justify-center bg-gradient-to-br from-pale via-surface to-pale px-4 py-12">
+      <div className="w-full max-w-md rounded-3xl border border-line bg-card p-8 text-center shadow-card-elevated">
         <div className="mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-2xl bg-red-500/10 text-red-500">
           <svg className="h-7 w-7" fill="none" viewBox="0 0 24 24" strokeWidth={1.6} stroke="currentColor">
             <path
@@ -56,3 +56,4 @@ export default function NoAccessPage() {
     </div>
   );
 }
+

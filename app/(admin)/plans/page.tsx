@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useEffect, useState } from "react";
 import { useToast } from "@/components/admin/Toast";
@@ -123,7 +123,7 @@ export default function AdminPlansPage() {
       {plans === null ? (
         <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3" aria-hidden="true">
           {[0, 1, 2, 3].map((i) => (
-            <div key={i} className="h-56 rounded-[1.5rem] bg-white/70 shadow-card animate-pulse-soft" />
+            <div key={i} className="h-56 rounded-[1.5rem] bg-card/70 shadow-card animate-pulse-soft" />
           ))}
         </div>
       ) : (
@@ -134,7 +134,7 @@ export default function AdminPlansPage() {
             return (
               <div
                 key={plan.id}
-                className="rounded-[1.5rem] border border-white bg-white/90 p-4 shadow-card-elevated backdrop-blur-sm"
+                className="rounded-[1.5rem] border border-line/60 bg-card/90 p-4 shadow-card-elevated backdrop-blur-sm"
               >
                 <div className="mb-3 flex items-start justify-between gap-2">
                   <div className="min-w-0">
@@ -221,3 +221,4 @@ export default function AdminPlansPage() {
     </div>
   );
 }
+

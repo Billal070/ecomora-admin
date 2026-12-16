@@ -3,6 +3,28 @@
 @tailwind utilities;
 
 @layer base {
+  :root {
+    --navy: 15 23 42;
+    --pale: 244 248 255;
+    --surface: 255 255 255;
+    --card: 255 255 255;
+    --ink: 17 24 39;
+    --slate: 100 116 139;
+    --line: 226 232 240;
+    color-scheme: light;
+  }
+
+  .dark {
+    --navy: 226 232 240;
+    --pale: 15 23 42;
+    --surface: 8 13 26;
+    --card: 17 24 39;
+    --ink: 226 232 240;
+    --slate: 148 163 184;
+    --line: 51 65 85;
+    color-scheme: dark;
+  }
+
   html {
     scroll-behavior: smooth;
     -webkit-font-smoothing: antialiased;
@@ -10,7 +32,7 @@
   }
 
   body {
-    @apply bg-surface text-ink font-sans;
+    @apply bg-surface text-ink font-sans transition-colors duration-200;
   }
 
   ::selection {
@@ -20,7 +42,7 @@
 
 @layer components {
   .card {
-    @apply rounded-2xl border border-line bg-surface;
+    @apply rounded-2xl border border-line bg-card;
   }
 
   .btn-primary {
@@ -28,7 +50,7 @@
   }
 
   .btn-secondary {
-    @apply inline-flex items-center justify-center rounded-xl border border-line bg-surface px-6 py-3 text-sm font-semibold text-navy transition-all duration-200 hover:border-primary/30 hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary active:scale-[0.98];
+    @apply inline-flex items-center justify-center rounded-xl border border-line bg-card px-6 py-3 text-sm font-semibold text-navy transition-all duration-200 hover:border-primary/30 hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary active:scale-[0.98];
   }
 
   .btn-gradient {
@@ -36,11 +58,11 @@
   }
 
   .form-input {
-    @apply w-full rounded-xl border border-line bg-surface px-4 py-3 text-ink transition-colors placeholder:text-slate/50 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20;
+    @apply w-full rounded-xl border border-line bg-card px-4 py-3 text-ink transition-colors placeholder:text-slate/50 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20;
   }
 
   .form-input-icon {
-    @apply w-full rounded-xl border border-line bg-surface py-3 pl-11 pr-4 text-ink transition-colors placeholder:text-slate/50 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20;
+    @apply w-full rounded-xl border border-line bg-card py-3 pl-11 pr-4 text-ink transition-colors placeholder:text-slate/50 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20;
   }
 
   .form-label {

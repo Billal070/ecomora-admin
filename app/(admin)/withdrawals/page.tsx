@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useCallback, useEffect, useState } from "react";
 import { useToast } from "@/components/admin/Toast";
@@ -117,7 +117,7 @@ export default function AdminWithdrawalsPage() {
 
       {failed ? <AdminError message="Could not load withdrawals. Please refresh." /> : null}
 
-      <div className="mb-4 flex gap-1.5 overflow-x-auto rounded-2xl border border-line/70 bg-white/70 p-1.5 sm:w-fit">
+      <div className="mb-4 flex gap-1.5 overflow-x-auto rounded-2xl border border-line/70 bg-card/70 p-1.5 sm:w-fit">
         {FILTERS.map((key) => (
           <button
             key={key}
@@ -125,7 +125,7 @@ export default function AdminWithdrawalsPage() {
             onClick={() => setFilter(key)}
             aria-pressed={filter === key}
             className={`whitespace-nowrap rounded-xl px-4 py-2 text-xs font-bold capitalize transition-all ${
-              filter === key ? "bg-navy text-white shadow-md shadow-navy/20" : "text-slate hover:text-navy"
+              filter === key ? "bg-navy text-white shadow-md shadow-navy/20 dark:bg-primary dark:shadow-primary/25" : "text-slate hover:text-navy"
             }`}
           >
             {key} ({counts[key]})
@@ -136,7 +136,7 @@ export default function AdminWithdrawalsPage() {
       {rows === null ? (
         <div className="space-y-2" aria-hidden="true">
           {[0, 1, 2].map((i) => (
-            <div key={i} className="h-24 rounded-2xl bg-white/70 shadow-card animate-pulse-soft" />
+            <div key={i} className="h-24 rounded-2xl bg-card/70 shadow-card animate-pulse-soft" />
           ))}
         </div>
       ) : visible.length === 0 ? (
@@ -149,7 +149,7 @@ export default function AdminWithdrawalsPage() {
           {visible.map((row) => (
             <li
               key={row.id}
-              className="rounded-2xl border border-white bg-white/90 p-4 shadow-card backdrop-blur-sm"
+              className="rounded-2xl border border-line/60 bg-card/90 p-4 shadow-card backdrop-blur-sm"
             >
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div className="min-w-0 flex-1">
@@ -218,3 +218,4 @@ export default function AdminWithdrawalsPage() {
     </div>
   );
 }
+

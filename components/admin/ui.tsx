@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useEffect, useState } from "react";
 
@@ -40,7 +40,7 @@ export function StatCard({
   icon?: React.ReactNode;
 }) {
   return (
-    <div className="rounded-2xl border border-white bg-white/90 p-4 shadow-card backdrop-blur-sm">
+    <div className="rounded-2xl border border-line/60 bg-card/90 p-4 shadow-card backdrop-blur-sm">
       <div className="flex items-start justify-between gap-2">
         <div className="min-w-0">
           <p className="text-[10px] font-bold uppercase tracking-wider text-slate">{label}</p>
@@ -85,7 +85,7 @@ export function StatusPill({ status }: { status: string }) {
 
 export function AdminEmpty({ title, desc }: { title: string; desc?: string }) {
   return (
-    <div className="rounded-2xl border border-dashed border-line bg-white/60 px-5 py-10 text-center">
+    <div className="rounded-2xl border border-dashed border-line bg-card/60 px-5 py-10 text-center">
       <p className="text-sm font-bold text-navy">{title}</p>
       {desc ? <p className="mt-1 text-xs text-slate">{desc}</p> : null}
     </div>
@@ -184,7 +184,7 @@ export function ConfirmDialog({
 
   return (
     <div
-      className="fixed inset-0 z-[80] flex items-end justify-center bg-navy/45 p-4 backdrop-blur-sm sm:items-center"
+      className="fixed inset-0 z-[80] flex items-end justify-center bg-slate-950/60 p-4 backdrop-blur-sm sm:items-center"
       onClick={() => {
         if (!busy) onCancel();
       }}
@@ -194,7 +194,7 @@ export function ConfirmDialog({
         aria-modal="true"
         aria-labelledby="confirm-title"
         onClick={(event) => event.stopPropagation()}
-        className="w-full max-w-md overflow-hidden rounded-[1.75rem] border border-white bg-white shadow-panel"
+        className="w-full max-w-md overflow-hidden rounded-[1.75rem] border border-line/60 bg-card shadow-panel"
       >
         <div className="border-b border-line/70 px-5 py-4">
           <h2 id="confirm-title" className="text-base font-extrabold text-navy">
@@ -241,3 +241,4 @@ export function ConfirmDialog({
     </div>
   );
 }
+

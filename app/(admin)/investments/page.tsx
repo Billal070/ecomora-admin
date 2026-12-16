@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useEffect, useState } from "react";
 import {
@@ -68,7 +68,7 @@ export default function AdminInvestmentsPage() {
       {rows === null ? (
         <div className="space-y-2" aria-hidden="true">
           {[0, 1, 2].map((i) => (
-            <div key={i} className="h-20 rounded-2xl bg-white/70 shadow-card animate-pulse-soft" />
+            <div key={i} className="h-20 rounded-2xl bg-card/70 shadow-card animate-pulse-soft" />
           ))}
         </div>
       ) : visible.length === 0 ? (
@@ -78,7 +78,7 @@ export default function AdminInvestmentsPage() {
         />
       ) : (
         <>
-          <div className="hidden overflow-hidden rounded-[1.5rem] border border-white bg-white/90 shadow-card-elevated backdrop-blur-sm md:block">
+          <div className="hidden overflow-hidden rounded-[1.5rem] border border-line/60 bg-card/90 shadow-card-elevated backdrop-blur-sm md:block">
             <table className="w-full text-left text-sm">
               <thead className="border-b border-line/70 bg-pale/60 text-[11px] uppercase tracking-wider text-slate">
                 <tr>
@@ -127,7 +127,7 @@ export default function AdminInvestmentsPage() {
               const days = toNumber(row.duration_days) || 30;
               const credited = toNumber(row.days_credited);
               return (
-                <li key={row.id} className="rounded-2xl border border-white bg-white/90 p-4 shadow-card">
+                <li key={row.id} className="rounded-2xl border border-line/60 bg-card/90 p-4 shadow-card">
                   <div className="flex items-start justify-between gap-3">
                     <div>
                       <p className="font-bold text-navy">{row.plan_name ?? "Package"}</p>
@@ -150,3 +150,4 @@ export default function AdminInvestmentsPage() {
     </div>
   );
 }
+

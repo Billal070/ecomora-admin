@@ -1,6 +1,7 @@
 import type { Config } from "tailwindcss";
 
 const config: Config = {
+  darkMode: "class",
   content: ["./app/**/*.{js,ts,jsx,tsx,mdx}", "./components/**/*.{js,ts,jsx,tsx,mdx}"],
   theme: {
     extend: {
@@ -8,20 +9,22 @@ const config: Config = {
         primary: "#2563EB",
         "primary-dark": "#1D4ED8",
         "primary-light": "#3B82F6",
-        navy: "#0F172A",
+        // Semantic tokens flip between light and dark in app/globals.css.
+        navy: "rgb(var(--navy) / <alpha-value>)",
         secondary: "#38BDF8",
-        pale: "#F4F8FF",
-        surface: "#FFFFFF",
-        ink: "#111827",
+        pale: "rgb(var(--pale) / <alpha-value>)",
+        surface: "rgb(var(--surface) / <alpha-value>)",
+        card: "rgb(var(--card) / <alpha-value>)",
+        ink: "rgb(var(--ink) / <alpha-value>)",
         slate: {
-          DEFAULT: "#64748B",
+          DEFAULT: "rgb(var(--slate) / <alpha-value>)",
           100: "#f1f5f9",
           200: "#e2e8f0",
           300: "#cbd5e1",
           400: "#94a3b8",
           500: "#64748B",
         },
-        line: "#E2E8F0",
+        line: "rgb(var(--line) / <alpha-value>)",
         accent: "#14B8A6",
       },
       fontFamily: {

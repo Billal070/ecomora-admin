@@ -1,6 +1,7 @@
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import AdminNav from "@/components/admin/AdminNav";
+import ThemeToggle from "@/components/admin/ThemeToggle";
 import { ToastProvider } from "@/components/admin/Toast";
 import { createClient, hasSessionCookies, isSupabaseConfigured } from "@/lib/supabase/server";
 
@@ -28,10 +29,15 @@ export default async function AdminLayout({ children }: { children: React.ReactN
 
   return (
     <ToastProvider>
-      <div className="min-h-screen bg-gradient-to-b from-[#EAF1FF] via-pale to-surface">
+      <div className="min-h-screen bg-gradient-to-b from-primary/[0.06] via-pale to-surface">
         <AdminNav email={user.email ?? "admin"} />
         <main className="lg:pl-64">
-          <div className="mx-auto w-full max-w-7xl px-4 pb-16 pt-28 sm:px-6 lg:pt-8">{children}</div>
+          <div className="mx-auto w-full max-w-7xl px-4 pb-16 pt-28 sm:px-6 lg:pt-6">
+            <div className="mb-3 hidden justify-end lg:flex">
+              <ThemeToggle />
+            </div>
+            {children}
+          </div>
         </main>
       </div>
     </ToastProvider>

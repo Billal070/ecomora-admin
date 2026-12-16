@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
@@ -118,7 +118,7 @@ export default function AdminDashboardPage() {
           { label: "Total users", value: overview ? String(overview.users) : "—", tint: "from-primary to-primary-dark" },
           { label: "Pending deposits", value: overview ? String(overview.pending_deposits) : "—", tint: "from-accent to-[#0d9488]" },
           { label: "Pending withdrawals", value: overview ? String(overview.pending_withdrawals) : "—", tint: "from-secondary to-primary" },
-          { label: "Active packages", value: overview ? String(overview.active_investments) : "—", tint: "from-navy to-[#334155]" },
+          { label: "Active packages", value: overview ? String(overview.active_investments) : "—", tint: "from-navy to-[#334155] dark:from-slate-600 dark:to-slate-700" },
         ].map((card) => (
           <StatCard key={card.label} label={card.label} value={card.value} tint={card.tint} />
         ))}
@@ -132,7 +132,7 @@ export default function AdminDashboardPage() {
       </div>
 
       <div className="mt-5 grid gap-4 lg:grid-cols-2">
-        <section className="rounded-[1.5rem] border border-white bg-white/90 p-5 shadow-card-elevated backdrop-blur-sm">
+        <section className="rounded-[1.5rem] border border-line/60 bg-card/90 p-5 shadow-card-elevated backdrop-blur-sm">
           <div className="mb-3 flex items-center justify-between gap-3">
             <h2 className="text-base font-bold text-navy">Pending deposits</h2>
             <Link href="/deposits" className="text-xs font-bold text-primary hover:underline">
@@ -144,7 +144,7 @@ export default function AdminDashboardPage() {
           ) : (
             <ul className="space-y-2.5">
               {pendingDeposits.map((row) => (
-                <li key={row.id} className="rounded-2xl border border-line/60 bg-white px-3.5 py-3">
+                <li key={row.id} className="rounded-2xl border border-line/60 bg-card px-3.5 py-3">
                   <div className="flex items-start justify-between gap-3">
                     <div className="min-w-0">
                       <p className="truncate text-sm font-bold text-navy">
@@ -179,7 +179,7 @@ export default function AdminDashboardPage() {
           )}
         </section>
 
-        <section className="rounded-[1.5rem] border border-white bg-white/90 p-5 shadow-card-elevated backdrop-blur-sm">
+        <section className="rounded-[1.5rem] border border-line/60 bg-card/90 p-5 shadow-card-elevated backdrop-blur-sm">
           <div className="mb-3 flex items-center justify-between gap-3">
             <h2 className="text-base font-bold text-navy">Pending withdrawals</h2>
             <Link href="/withdrawals" className="text-xs font-bold text-primary hover:underline">
@@ -191,7 +191,7 @@ export default function AdminDashboardPage() {
           ) : (
             <ul className="space-y-2.5">
               {pendingWithdrawals.map((row) => (
-                <li key={row.id} className="rounded-2xl border border-line/60 bg-white px-3.5 py-3">
+                <li key={row.id} className="rounded-2xl border border-line/60 bg-card px-3.5 py-3">
                   <div className="flex items-start justify-between gap-3">
                     <div className="min-w-0">
                       <p className="text-sm font-bold text-navy">{formatUSDT(toNumber(row.amount))}</p>
@@ -236,7 +236,7 @@ export default function AdminDashboardPage() {
           <Link
             key={link.href}
             href={link.href}
-            className="rounded-full border border-line bg-white/80 px-3.5 py-1.5 text-xs font-bold text-navy transition-colors hover:border-primary/40 hover:text-primary"
+            className="rounded-full border border-line bg-card/80 px-3.5 py-1.5 text-xs font-bold text-navy transition-colors hover:border-primary/40 hover:text-primary"
           >
             {link.label}
           </Link>
@@ -266,3 +266,4 @@ export default function AdminDashboardPage() {
     </div>
   );
 }
+
