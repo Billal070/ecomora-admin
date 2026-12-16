@@ -37,6 +37,15 @@ const LINKS: { href: string; label: string; icon: React.ReactNode }[] = [
     ),
   },
   {
+    href: "/deposit-methods",
+    label: "Deposit Methods",
+    icon: (
+      <svg className={iconClass} fill="none" viewBox="0 0 24 24" strokeWidth={1.8} stroke="currentColor">
+        <path strokeLinecap="round" strokeLinejoin="round" d="M2.25 8.25h19.5M2.25 9v10.5A2.25 2.25 0 004.5 21.75h15a2.25 2.25 0 002.25-2.25V9M2.25 9V6.75A2.25 2.25 0 014.5 4.5h15a2.25 2.25 0 012.25 2.25V9M6 15h4.5" />
+      </svg>
+    ),
+  },
+  {
     href: "/withdrawals",
     label: "Withdrawals",
     icon: (

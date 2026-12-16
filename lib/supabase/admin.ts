@@ -107,6 +107,20 @@ export interface AdminLedgerRow {
   created_at: string;
 }
 
+export interface AdminDepositMethodRow {
+  id: string;
+  label: string;
+  asset: string;
+  network: string;
+  address: string;
+  instructions: string | null;
+  min_amount: number | string;
+  max_amount: number | string | null;
+  is_active: boolean;
+  sort_order: number | string;
+  created_at: string;
+}
+
 export interface AdminRosterRow {
   user_id: string;
   email: string | null;
@@ -320,5 +334,80 @@ export async function adminAddAdmin(supabase: SupabaseClient, email: string): Pr
 
 export async function adminRemoveAdmin(supabase: SupabaseClient, userId: string): Promise<void> {
   const { error } = await supabase.rpc("admin_remove_admin", { p_user_id: userId });
+  if (error) throw error;
+}
+
+// ── Deposit methods (configuration, protected by admin RLS) ─────────────────
+
+export async function fetchAllDepositMethods(
+  supabase: SupabaseClient
+): Promise<AdminDepositMethodRow[]> {
+  const { data, error } = await supabase
+    .from("deposit_methods")
+    .select("id, label, asset, network, address, instructions, min_amount, max_amount, is_active, sort_order, created_at")
+    .order("sort_order", { ascending: true })
+    .order("created_at", { ascending: true });
+  if (error) throw error;
+  return (data ?? []) as AdminDepositMethodRow[];
+}
+
+export interface DepositMethodInput {
+  label: string;
+  asset: string;
+  network: string;
+  address: string;
+  instructions: string | null;
+  minAmount: number;
+  maxAmount: number | null;
+  isActive: boolean;
+  sortOrder: number;
+}
+
+export async function createDepositMethod(
+  supabase: SupabaseClient,
+  input: DepositMethodInput
+): Promise<void> {
+  const { error } = await supabase.from("deposit_methods").insert({
+    label: input.label.trim(),
+    asset: input.asset.trim(),
+    network: input.network.trim(),
+    address: input.address.trim(),
+    instructions: input.instructions?.trim() || null,
+    min_amount: input.minAmount,
+    max_amount: input.maxAmount,
+    is_active: input.isActive,
+    sort_order: input.sortOrder,
+  });
+  if (error) throw error;
+}
+
+export async function updateDepositMethod(
+  supabase: SupabaseClient,
+  id: string,
+  input: DepositMethodInput
+): Promise<void> {
+  const { error } = await supabase
+    .from("deposit_methods")
+    .update({
+      label: input.label.trim(),
+      asset: input.asset.trim(),
+      network: input.network.trim(),
+      address: input.address.trim(),
+      instructions: input.instructions?.trim() || null,
+      min_amount: input.minAmount,
+      max_amount: input.maxAmount,
+      is_active: input.isActive,
+      sort_order: input.sortOrder,
+      updated_at: new Date().toISOString(),
+    })
+    .eq("id", id);
+  if (error) throw error;
+}
+
+export async function deleteDepositMethod(
+  supabase: SupabaseClient,
+  id: string
+): Promise<void> {
+  const { error } = await supabase.from("deposit_methods").delete().eq("id", id);
   if (error) throw error;
 }
