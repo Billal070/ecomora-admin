@@ -29,6 +29,9 @@ interface Draft {
   max: string;
   active: boolean;
   order: string;
+  methodType: "crypto" | "binance";
+  binanceId: string;
+  binanceEmail: string;
 }
 
 const EMPTY_DRAFT: Draft = {
@@ -41,6 +44,9 @@ const EMPTY_DRAFT: Draft = {
   max: "",
   active: true,
   order: "0",
+  methodType: "crypto",
+  binanceId: "",
+  binanceEmail: "",
 };
 
 function toDraft(method: AdminDepositMethodRow): Draft {
@@ -48,12 +54,15 @@ function toDraft(method: AdminDepositMethodRow): Draft {
     label: method.label,
     asset: method.asset,
     network: method.network,
-    address: method.address,
+    address: method.address ?? "",
     instructions: method.instructions ?? "",
     min: String(toNumber(method.min_amount)),
     max: method.max_amount === null ? "" : String(toNumber(method.max_amount)),
     active: method.is_active,
     order: String(toNumber(method.sort_order)),
+    methodType: method.method_type,
+    binanceId: method.binance_id ?? "",
+    binanceEmail: method.binance_email ?? "",
   };
 }
 
@@ -62,6 +71,8 @@ function parseDraft(draft: Draft): { input?: DepositMethodInput; error?: string 
   const asset = draft.asset.trim();
   const network = draft.network.trim();
   const address = draft.address.trim();
+  const binanceId = draft.binanceId.trim();
+  const binanceEmail = draft.binanceEmail.trim();
   const min = Number(draft.min);
   const max = draft.max.trim() === "" ? null : Number(draft.max);
   const order = Number(draft.order);
@@ -69,7 +80,26 @@ function parseDraft(draft: Draft): { input?: DepositMethodInput; error?: string 
   if (label.length < 2 || label.length > 60) return { error: "Label must be 2–60 characters." };
   if (!asset || asset.length > 16) return { error: "Enter an asset (USDT, TRX, BTC…)." };
   if (!network || network.length > 32) return { error: "Enter a network (TRON, BEP20…)." };
-  if (address.length < 10 || address.length > 128) return { error: "Enter a valid deposit address." };
+
+  if (draft.methodType === "crypto") {
+    if (address.length < 10 || address.length > 128) {
+      return { error: "Enter a valid deposit address." };
+    }
+  } else {
+    if (address && (address.length < 10 || address.length > 128)) {
+      return { error: "The address must be empty or 10–128 characters." };
+    }
+    if (!binanceId && !binanceEmail) {
+      return { error: "Add a Binance ID, a Binance email, or both." };
+    }
+    if (binanceId && (binanceId.length < 2 || binanceId.length > 64)) {
+      return { error: "Binance ID must be 2–64 characters." };
+    }
+    if (binanceEmail && (binanceEmail.length < 5 || binanceEmail.length > 128 || !binanceEmail.includes("@"))) {
+      return { error: "Enter a valid Binance email." };
+    }
+  }
+
   if (!Number.isFinite(min) || min <= 0) return { error: "Minimum amount must be greater than zero." };
   if (max !== null && (!Number.isFinite(max) || max < min)) {
     return { error: "Maximum amount must be empty or at least the minimum." };
@@ -81,12 +111,15 @@ function parseDraft(draft: Draft): { input?: DepositMethodInput; error?: string 
       label,
       asset,
       network,
-      address,
+      address: draft.methodType === "crypto" ? address : "",
       instructions: draft.instructions,
       minAmount: min,
       maxAmount: max,
       isActive: draft.active,
       sortOrder: Math.round(order),
+      methodType: draft.methodType,
+      binanceId: draft.methodType === "binance" ? binanceId || null : null,
+      binanceEmail: draft.methodType === "binance" ? binanceEmail || null : null,
     },
   };
 }
@@ -157,19 +190,77 @@ function DraftFields({
       </div>
 
       <div>
-        <label htmlFor={`${idPrefix}-address`} className="form-label">
-          Deposit address
-        </label>
-        <input
-          id={`${idPrefix}-address`}
-          type="text"
-          value={draft.address}
-          onChange={(event) => onChange({ address: event.target.value })}
-          placeholder="T…"
-          spellCheck={false}
-          className="form-input font-mono text-sm"
-        />
+        <span className="form-label">Method type</span>
+        <div className="flex gap-1.5" role="group" aria-label="Method type">
+          {(["crypto", "binance"] as const).map((type) => (
+            <button
+              key={type}
+              type="button"
+              onClick={() => onChange({ methodType: type })}
+              aria-pressed={draft.methodType === type}
+              className={`rounded-lg px-3 py-1.5 text-[11px] font-bold capitalize transition-all ${
+                draft.methodType === type
+                  ? "bg-primary text-white shadow-md shadow-primary/25"
+                  : "bg-pale text-slate hover:text-navy"
+              }`}
+            >
+              {type === "crypto" ? "Crypto address" : "Binance"}
+            </button>
+          ))}
+        </div>
       </div>
+
+      {draft.methodType === "crypto" ? (
+        <div>
+          <label htmlFor={`${idPrefix}-address`} className="form-label">
+            Deposit address
+          </label>
+          <input
+            id={`${idPrefix}-address`}
+            type="text"
+            value={draft.address}
+            onChange={(event) => onChange({ address: event.target.value })}
+            placeholder="T…"
+            spellCheck={false}
+            className="form-input font-mono text-sm"
+          />
+        </div>
+      ) : (
+        <div className="grid gap-2 sm:grid-cols-2">
+          <div>
+            <label htmlFor={`${idPrefix}-binance-id`} className="form-label">
+              Binance ID
+            </label>
+            <input
+              id={`${idPrefix}-binance-id`}
+              type="text"
+              value={draft.binanceId}
+              onChange={(event) => onChange({ binanceId: event.target.value })}
+              placeholder="123456789"
+              spellCheck={false}
+              className="form-input font-mono text-sm"
+            />
+          </div>
+          <div>
+            <label htmlFor={`${idPrefix}-binance-email`} className="form-label">
+              Binance email
+            </label>
+            <input
+              id={`${idPrefix}-binance-email`}
+              type="email"
+              value={draft.binanceEmail}
+              onChange={(event) => onChange({ binanceEmail: event.target.value })}
+              placeholder="name@example.com"
+              spellCheck={false}
+              className="form-input text-sm"
+            />
+          </div>
+          <p className="text-[11px] leading-relaxed text-slate sm:col-span-2">
+            The customer can deposit through either the Binance ID or the email. Leave one empty to
+            offer only the other.
+          </p>
+        </div>
+      )}
 
       <div>
         <label htmlFor={`${idPrefix}-instructions`} className="form-label">
@@ -388,7 +479,8 @@ export default function DepositMethodsPage() {
                   <div className="min-w-0">
                     <h2 className="truncate text-base font-extrabold text-navy">{row.label}</h2>
                     <p className="text-[11px] text-slate">
-                      {row.asset} · {row.network} · added {formatDate(row.created_at)}
+                      {row.method_type === "binance" ? "Binance" : row.asset} · {row.network} · added{" "}
+                      {formatDate(row.created_at)}
                     </p>
                   </div>
                   <button

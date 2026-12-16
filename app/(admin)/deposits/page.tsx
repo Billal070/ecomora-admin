@@ -134,6 +134,16 @@ export default function AdminDepositsPage() {
                     {formatDateTime(row.created_at)}
                     {row.tx_hash ? ` · tx ${shortHash(row.tx_hash)}` : " · no tx hash"}
                   </p>
+                  {row.destination_value ? (
+                    <p className="mt-0.5 break-all font-mono text-[11px] text-slate/90">
+                      {row.destination_type === "binance_id"
+                        ? "Binance ID"
+                        : row.destination_type === "binance_email"
+                          ? "Binance email"
+                          : "Address"}
+                      : {row.destination_value}
+                    </p>
+                  ) : null}
                   {row.admin_note ? (
                     <p className="mt-1 text-[11px] italic text-slate">Note: {row.admin_note}</p>
                   ) : null}

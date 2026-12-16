@@ -47,6 +47,8 @@ export interface AdminDepositRow {
   admin_note: string | null;
   reviewed_at: string | null;
   created_at: string;
+  destination_type: string | null;
+  destination_value: string | null;
   member_no: number | string | null;
   user_name: string | null;
   user_email: string | null;
@@ -119,6 +121,9 @@ export interface AdminDepositMethodRow {
   is_active: boolean;
   sort_order: number | string;
   created_at: string;
+  method_type: "crypto" | "binance";
+  binance_id: string | null;
+  binance_email: string | null;
 }
 
 export interface AdminRosterRow {
@@ -155,7 +160,7 @@ export async function fetchAdminDeposits(supabase: SupabaseClient): Promise<Admi
   const { data, error } = await supabase
     .from("deposit_requests")
     .select(
-      "id, user_id, amount, asset, network, tx_hash, status, admin_note, reviewed_at, created_at, profiles(display_name, email, member_no)"
+      "id, user_id, amount, asset, network, tx_hash, status, admin_note, reviewed_at, created_at, destination_type, destination_value, profiles(display_name, email, member_no)"
     )
     .order("created_at", { ascending: false })
     .limit(300);
@@ -173,6 +178,8 @@ export async function fetchAdminDeposits(supabase: SupabaseClient): Promise<Admi
     admin_note: row.admin_note,
     reviewed_at: row.reviewed_at,
     created_at: row.created_at,
+    destination_type: row.destination_type,
+    destination_value: row.destination_value,
     ...normalizeRequest(row),
   }));
 }
@@ -344,7 +351,9 @@ export async function fetchAllDepositMethods(
 ): Promise<AdminDepositMethodRow[]> {
   const { data, error } = await supabase
     .from("deposit_methods")
-    .select("id, label, asset, network, address, instructions, min_amount, max_amount, is_active, sort_order, created_at")
+    .select(
+      "id, label, asset, network, address, instructions, min_amount, max_amount, is_active, sort_order, created_at, method_type, binance_id, binance_email"
+    )
     .order("sort_order", { ascending: true })
     .order("created_at", { ascending: true });
   if (error) throw error;
@@ -361,13 +370,13 @@ export interface DepositMethodInput {
   maxAmount: number | null;
   isActive: boolean;
   sortOrder: number;
+  methodType: "crypto" | "binance";
+  binanceId: string | null;
+  binanceEmail: string | null;
 }
 
-export async function createDepositMethod(
-  supabase: SupabaseClient,
-  input: DepositMethodInput
-): Promise<void> {
-  const { error } = await supabase.from("deposit_methods").insert({
+function methodPayload(input: DepositMethodInput) {
+  return {
     label: input.label.trim(),
     asset: input.asset.trim(),
     network: input.network.trim(),
@@ -377,7 +386,17 @@ export async function createDepositMethod(
     max_amount: input.maxAmount,
     is_active: input.isActive,
     sort_order: input.sortOrder,
-  });
+    method_type: input.methodType,
+    binance_id: input.binanceId?.trim() || null,
+    binance_email: input.binanceEmail?.trim() || null,
+  };
+}
+
+export async function createDepositMethod(
+  supabase: SupabaseClient,
+  input: DepositMethodInput
+): Promise<void> {
+  const { error } = await supabase.from("deposit_methods").insert(methodPayload(input));
   if (error) throw error;
 }
 
@@ -388,18 +407,7 @@ export async function updateDepositMethod(
 ): Promise<void> {
   const { error } = await supabase
     .from("deposit_methods")
-    .update({
-      label: input.label.trim(),
-      asset: input.asset.trim(),
-      network: input.network.trim(),
-      address: input.address.trim(),
-      instructions: input.instructions?.trim() || null,
-      min_amount: input.minAmount,
-      max_amount: input.maxAmount,
-      is_active: input.isActive,
-      sort_order: input.sortOrder,
-      updated_at: new Date().toISOString(),
-    })
+    .update({ ...methodPayload(input), updated_at: new Date().toISOString() })
     .eq("id", id);
   if (error) throw error;
 }
