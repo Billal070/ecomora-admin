@@ -344,6 +344,102 @@ export async function adminRemoveAdmin(supabase: SupabaseClient, userId: string)
   if (error) throw error;
 }
 
+// ── Rewards and platform settings (migration 016) ───────────────────────────
+
+export interface AdminRewardRow {
+  id: string;
+  name: string;
+  description: string | null;
+  amount: number | string;
+  link: string | null;
+  is_active: boolean;
+  sort_order: number | string;
+  created_at: string;
+}
+
+export interface RewardInput {
+  name: string;
+  description: string | null;
+  amount: number;
+  link: string | null;
+  isActive: boolean;
+  sortOrder: number;
+}
+
+export async function fetchAllRewards(supabase: SupabaseClient): Promise<AdminRewardRow[]> {
+  const { data, error } = await supabase
+    .from("rewards")
+    .select("id, name, description, amount, link, is_active, sort_order, created_at")
+    .order("sort_order", { ascending: true })
+    .order("created_at", { ascending: true });
+  if (error) throw error;
+  return (data ?? []) as AdminRewardRow[];
+}
+
+function rewardPayload(input: RewardInput) {
+  return {
+    name: input.name.trim(),
+    description: input.description?.trim() || null,
+    amount: input.amount,
+    link: input.link?.trim() || null,
+    is_active: input.isActive,
+    sort_order: input.sortOrder,
+    updated_at: new Date().toISOString(),
+  };
+}
+
+export async function createReward(
+  supabase: SupabaseClient,
+  input: RewardInput
+): Promise<void> {
+  const { error } = await supabase.from("rewards").insert(rewardPayload(input));
+  if (error) throw error;
+}
+
+export async function updateReward(
+  supabase: SupabaseClient,
+  id: string,
+  input: RewardInput
+): Promise<void> {
+  const { error } = await supabase.from("rewards").update(rewardPayload(input)).eq("id", id);
+  if (error) throw error;
+}
+
+export async function deleteReward(supabase: SupabaseClient, id: string): Promise<void> {
+  const { error } = await supabase.from("rewards").delete().eq("id", id);
+  if (error) throw error;
+}
+
+export interface AdGateSettingsRow {
+  adUrl: string;
+  seconds: string;
+}
+
+export async function fetchAdGateSettings(
+  supabase: SupabaseClient
+): Promise<AdGateSettingsRow> {
+  const { data, error } = await supabase
+    .from("platform_settings")
+    .select("key, value")
+    .in("key", ["ad_gate_url", "ad_gate_seconds"]);
+  if (error) throw error;
+  const map = Object.fromEntries((data ?? []).map((row) => [row.key, row.value]));
+  return { adUrl: map.ad_gate_url ?? "", seconds: map.ad_gate_seconds ?? "10" };
+}
+
+export async function saveAdGateSettings(
+  supabase: SupabaseClient,
+  input: { adUrl: string; seconds: number }
+): Promise<void> {
+  const now = new Date().toISOString();
+  const rows = [
+    { key: "ad_gate_url", value: input.adUrl.trim(), updated_at: now },
+    { key: "ad_gate_seconds", value: String(input.seconds), updated_at: now },
+  ];
+  const { error } = await supabase.from("platform_settings").upsert(rows, { onConflict: "key" });
+  if (error) throw error;
+}
+
 // ── Deposit methods (configuration, protected by admin RLS) ─────────────────
 
 export async function fetchAllDepositMethods(
